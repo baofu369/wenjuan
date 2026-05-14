@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国大五人格问卷简式版(CBF-PI-B)测评</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6', // 冷静蓝
+                        secondary: '#f97316', // 温暖橙
+                        neutral: '#6b7280', // 中性灰
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-in': 'slideIn 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-heartbeat text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-gray-800">心理测评</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="text-gray-700 hover:text-primary transition-all-300" id="nav-home">首页</a>
+                <a href="#" class="text-gray-700 hover:text-primary transition-all-300" id="nav-about">关于大五人格</a>
+                <a href="#" class="text-gray-700 hover:text-primary transition-all-300" id="nav-test">开始测评</a>
+                <a href="#" class="text-gray-700 hover:text-primary transition-all-300" id="nav-result">查看结果</a>
+            </div>
+            <button class="md:hidden text-gray-700 focus:outline-none" id="mobile-menu-button">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white shadow-lg absolute w-full z-50" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#" class="text-gray-700 hover:text-primary py-2 transition-all-300 mobile-nav-item" data-target="home">首页</a>
+                <a href="#" class="text-gray-700 hover:text-primary py-2 transition-all-300 mobile-nav-item" data-target="about">关于大五人格</a>
+                <a href="#" class="text-gray-700 hover:text-primary py-2 transition-all-300 mobile-nav-item" data-target="test">开始测评</a>
+                <a href="#" class="text-gray-700 hover:text-primary py-2 transition-all-300 mobile-nav-item" data-target="result">查看结果</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 首页 -->
+        <section id="home" class="animate-fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-primary to-blue-700 text-white p-8">
+                        <h1 class="text-3xl md:text-4xl font-bold mb-4">中国大五人格问卷简式版</h1>
+                        <p class="text-lg opacity-90">探索真实的自己，发现性格的力量</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">了解自己，从这里开始</h2>
+                            <p class="text-gray-600 mb-4">
+                                大五人格模型是心理学中最广泛认可的人格理论框架之一，它将人类性格特质分为五个主要维度：神经质、外向性、开放性、宜人性和尽责性。
+                            </p>
+                            <p class="text-gray-600">
+                                通过完成中国大五人格问卷简式版(CBF-PI-B)，您将获得一份详细的性格分析报告，帮助您更好地了解自己的优势、特点和发展潜力。
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <div class="bg-blue-50 rounded-lg p-6 border-l-4 border-primary">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-3">测评特点</h3>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>科学可靠：基于中国大五人格问卷简式版(CBF-PI-B)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>快速便捷：仅需10-15分钟即可完成40道题目</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>专业解读：每个维度转换为标准十分制，提供详细解读</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>可视化展示：通过雷达图和柱状图直观展示您的性格特质</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-orange-50 rounded-lg p-6 border-l-4 border-secondary">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-3">适用人群</h3>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-users text-secondary mt-1 mr-2"></i>
+                                        <span>心理学爱好者：了解自己和他人的性格特质</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-briefcase text-secondary mt-1 mr-2"></i>
+                                        <span>求职者：探索适合自己的职业方向</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-building text-secondary mt-1 mr-2"></i>
+                                        <span>企业HR：辅助人才选拔和团队建设</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-graduation-cap text-secondary mt-1 mr-2"></i>
+                                        <span>教育工作者：了解学生特点，因材施教</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button id="start-test-btn" class="bg-primary hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all-300 transform hover:-translate-y-1">
+                                开始测评
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于大五人格 -->
+        <section id="about" class="hidden animate-fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-8">
+                        <h1 class="text-3xl md:text-4xl font-bold mb-4">大五人格理论</h1>
+                        <p class="text-lg opacity-90">了解人格的五个维度</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">什么是大五人格理论？</h2>
+                            <p class="text-gray-600 mb-4">
+                                大五人格理论（Five-Factor Model, FFM）是当代心理学中最广泛认可的人格理论框架之一。它基于词汇学假设，认为人类生活中重要的性格特质会被编码在语言中，通过对描述人格的词汇进行因素分析，可以发现几个基本的人格维度。
+                            </p>
+                            <p class="text-gray-600">
+                                大五人格模型将人类性格特质分为五个主要维度，这五个维度通常被缩写为OCEAN：
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div class="bg-blue-50 rounded-lg p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white text-xl font-bold mr-4">N</div>
+                                    <h3 class="text-xl font-semibold text-gray-800">神经质 (Neuroticism)</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">
+                                    神经质反映个体情感调节过程，反映个体体验消极情绪的倾向和情绪不稳定性。
+                                </p>
+                                <div class="flex justify-between text-sm text-gray-500">
+                                    <span>低神经质：情绪稳定、冷静、自信</span>
+                                    <span>高神经质：敏感、情绪化、易焦虑</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-green-50 rounded-lg p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center text-white text-xl font-bold mr-4">E</div>
+                                    <h3 class="text-xl font-semibold text-gray-800">外向性 (Extraversion)</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">
+                                    外向性表示人际互动的数量和密度、对刺激的需要、对外部世界的关注以及获得愉悦的能力。
+                                </p>
+                                <div class="flex justify-between text-sm text-gray-500">
+                                    <span>低外向性：内向、安静、谨慎</span>
+                                    <span>高外向性：外向、活跃、社交</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-purple-50 rounded-lg p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-purple-600 flex items-center justify-center text-white text-xl font-bold mr-4">O</div>
+                                    <h3 class="text-xl font-semibold text-gray-800">开放性 (Openness)</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">
+                                    开放性描述了个体对新经验、新想法的接受程度，以及想象力和创造力的水平。
+                                </p>
+                                <div class="flex justify-between text-sm text-gray-500">
+                                    <span>低开放性：传统、实际、常规</span>
+                                    <span>高开放性：创新、好奇、富有想象力</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-yellow-50 rounded-lg p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-yellow-600 flex items-center justify-center text-white text-xl font-bold mr-4">A</div>
+                                    <h3 class="text-xl font-semibold text-gray-800">宜人性 (Agreeableness)</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">
+                                    宜人性反映了个体在人际关系中的合作与和谐程度，以及对他人的友善和同情心。
+                                </p>
+                                <div class="flex justify-between text-sm text-gray-500">
+                                    <span>低宜人性：竞争性、直接、自我中心</span>
+                                    <span>高宜人性：合作、友善、富有同情心</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-red-50 rounded-lg p-6 md:col-span-2">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white text-xl font-bold mr-4">C</div>
+                                    <h3 class="text-xl font-semibold text-gray-800">尽责性 (Conscientiousness)</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">
+                                    尽责性表示自律、责任感和成就导向的程度，反映了个体对目标导向行为的组织、坚持和动机。
+                                </p>
+                                <div class="flex justify-between text-sm text-gray-500">
+                                    <span>低尽责性：随性、灵活、自发</span>
+                                    <span>高尽责性：有条理、可靠、自律</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">中国大五人格问卷简式版(CBF-PI-B)</h2>
+                            <p class="text-gray-600 mb-4">
+                                中国大五人格问卷简式版(CBF-PI-B)是由王孟成和戴晓阳等研究者在《中国大五人格问卷》(CBF-PI)的基础上编制的简式版本。该问卷包含40个题目，每个维度分别有8个题目，具有良好的信效度。
+                            </p>
+                            <p class="text-gray-600">
+                                本测评采用CBF-PI-B问卷，通过6级计分制（1=完全不符合，2=大部分不符合，3=有点不符合，4=有点符合，5=大部分符合，6=完全符合）评估您在五个维度上的表现，并将原始分数转换为标准十分制，以便更直观地了解您在人群中的相对位置。
+                            </p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button id="about-to-test-btn" class="bg-primary hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all-300 transform hover:-translate-y-1">
+                                开始测评
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测评页面 -->
+        <section id="test" class="hidden animate-fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-600 to-teal-700 text-white p-8">
+                        <h1 class="text-3xl md:text-4xl font-bold mb-4">中国大五人格问卷简式版</h1>
+                        <p class="text-lg opacity-90">请根据您的真实情况作答</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <h2 class="text-xl font-semibold text-gray-800">答题进度</h2>
+                                <span id="progress-text" class="text-sm text-gray-600">0/40</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div id="progress-bar" class="bg-primary h-2.5 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div id="test-instructions" class="mb-8 bg-blue-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">测评说明</h3>
+                            <p class="text-gray-600 mb-4">
+                                以下是一些描述人们性格特点的句子，请根据每个句子与您的性格相符程度选择相应的选项。每个人的性格各不相同，所以答案没有对错之分，请根据您的实际情况作答。
+                            </p>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 mb-4">
+                                <p class="text-gray-700 font-medium mb-2">评分标准：</p>
+                                <ul class="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm text-gray-600">
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold mr-2">1</span>
+                                        <span>完全不符合</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold mr-2">2</span>
+                                        <span>大部分不符合</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold mr-2">3</span>
+                                        <span>有点不符合</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold mr-2">4</span>
+                                        <span>有点符合</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold mr-2">5</span>
+                                        <span>大部分符合</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold mr-2">6</span>
+                                        <span>完全符合</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <p class="text-gray-600">
+                                测评共有40道题目，预计需要10-15分钟完成。您可以随时暂停，系统会自动保存您的答题进度。完成后，您将获得一份详细的性格分析报告。
+                            </p>
+                        </div>
+                        
+                        <div id="question-container" class="hidden">
+                            <!-- 题目将通过JavaScript动态加载 -->
+                        </div>
+                        
+                        <div id="test-controls" class="hidden flex justify-between mt-8">
+                            <button id="prev-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded-lg shadow transition-all-300">
+                                <i class="fa fa-arrow-left mr-2"></i>上一题
+                            </button>
+                            <button id="next-btn" class="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow transition-all-300">
+                                下一题<i class="fa fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="submit-container" class="hidden text-center mt-8">
+                            <button id="submit-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all-300 transform hover:-translate-y-1">
+                                提交测评
+                            </button>
+                        </div>
+                        
+                        <div id="start-test-container" class="text-center">
+                            <button id="begin-test-btn" class="bg-primary hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all-300 transform hover:-translate-y-1">
+                                开始答题
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果页面 -->
+        <section id="result" class="hidden animate-fade-in">
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-8">
+                        <h1 class="text-3xl md:text-4xl font-bold mb-4">您的性格分析报告</h1>
+                        <p class="text-lg opacity-90">基于中国大五人格问卷简式版(CBF-PI-B)的评估结果</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">总体概览</h2>
+                            <p class="text-gray-600 mb-6">
+                                以下是您在五个性格维度上的标准十分制得分（1-10分）。标准十分制是一种相对地位指标，说明您在人群中的相对位置。一般而言，得分在1-4分表示您更倾向于表现该维度低分值代表的行为；得分在7-10分表示您更倾向于表现该维度高分值代表的行为；得分在4-7分表示您在该维度上没有明显的倾向性。
+                            </p>
+                            
+                            <div class="bg-gray-50 p-4 rounded-lg shadow-inner mb-6">
+                                <canvas id="radar-chart" height="300"></canvas>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <h3 class="text-lg font-semibold text-blue-800 mb-2">神经质</h3>
+                                    <div class="text-3xl font-bold text-primary" id="neuroticism-score">0</div>
+                                </div>
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <h3 class="text-lg font-semibold text-green-800 mb-2">外向性</h3>
+                                    <div class="text-3xl font-bold text-green-600" id="extraversion-score">0</div>
+                                </div>
+                                <div class="bg-purple-50 p-4 rounded-lg">
+                                    <h3 class="text-lg font-semibold text-purple-800 mb-2">开放性</h3>
+                                    <div class="text-3xl font-bold text-purple-600" id="openness-score">0</div>
+                                </div>
+                                <div class="bg-yellow-50 p-4 rounded-lg">
+                                    <h3 class="text-lg font-semibold text-yellow-800 mb-2">宜人性</h3>
+                                    <div class="text-3xl font-bold text-yellow-600" id="agreeableness-score">0</div>
+                                </div>
+                                <div class="bg-red-50 p-4 rounded-lg">
+                                    <h3 class="text-lg font-semibold text-red-800 mb-2">尽责性</h3>
+                                    <div class="text-3xl font-bold text-red-600" id="conscientiousness-score">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">详细解读</h2>
+                            
+                            <!-- 神经质详细解读 -->
+                            <div class="mb-8 bg-white rounded-lg shadow-md overflow-hidden">
+                                <div class="bg-blue-600 text-white p-4">
+                                    <h3 class="text-xl font-semibold">神经质 (Neuroticism)</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="mb-4">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">低分：情绪稳定</span>
+                                            <span class="text-sm text-gray-600">高分：情绪敏感</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div id="neuroticism-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                        <div class="flex justify-end mt-1">
+                                            <span id="neuroticism-range" class="text-sm font-medium text-gray-700"></span>
+                                        </div>
+                                    </div>
+                                    <div id="neuroticism-interpretation" class="text-gray-600">
+                                        <!-- 解读内容将通过JavaScript动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 外向性详细解读 -->
+                            <div class="mb-8 bg-white rounded-lg shadow-md overflow-hidden">
+                                <div class="bg-green-600 text-white p-4">
+                                    <h3 class="text-xl font-semibold">外向性 (Extraversion)</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="mb-4">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">低分：内向</span>
+                                            <span class="text-sm text-gray-600">高分：外向</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div id="extraversion-bar" class="bg-green-600 h-2.5 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                        <div class="flex justify-end mt-1">
+                                            <span id="extraversion-range" class="text-sm font-medium text-gray-700"></span>
+                                        </div>
+                                    </div>
+                                    <div id="extraversion-interpretation" class="text-gray-600">
+                                        <!-- 解读内容将通过JavaScript动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 开放性详细解读 -->
+                            <div class="mb-8 bg-white rounded-lg shadow-md overflow-hidden">
+                                <div class="bg-purple-600 text-white p-4">
+                                    <h3 class="text-xl font-semibold">开放性 (Openness)</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="mb-4">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">低分：传统</span>
+                                            <span class="text-sm text-gray-600">高分：创新</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div id="openness-bar" class="bg-purple-600 h-2.5 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                        <div class="flex justify-end mt-1">
+                                            <span id="openness-range" class="text-sm font-medium text-gray-700"></span>
+                                        </div>
+                                    </div>
+                                    <div id="openness-interpretation" class="text-gray-600">
+                                        <!-- 解读内容将通过JavaScript动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 宜人性详细解读 -->
+                            <div class="mb-8 bg-white rounded-lg shadow-md overflow-hidden">
+                                <div class="bg-yellow-600 text-white p-4">
+                                    <h3 class="text-xl font-semibold">宜人性 (Agreeableness)</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="mb-4">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">低分：竞争性</span>
+                                            <span class="text-sm text-gray-600">高分：合作性</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div id="agreeableness-bar" class="bg-yellow-600 h-2.5 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                        <div class="flex justify-end mt-1">
+                                            <span id="agreeableness-range" class="text-sm font-medium text-gray-700"></span>
+                                        </div>
+                                    </div>
+                                    <div id="agreeableness-interpretation" class="text-gray-600">
+                                        <!-- 解读内容将通过JavaScript动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 尽责性详细解读 -->
+                            <div class="mb-8 bg-white rounded-lg shadow-md overflow-hidden">
+                                <div class="bg-red-600 text-white p-4">
+                                    <h3 class="text-xl font-semibold">尽责性 (Conscientiousness)</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="mb-4">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">低分：随性</span>
+                                            <span class="text-sm text-gray-600">高分：有条理</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div id="conscientiousness-bar" class="bg-red-600 h-2.5 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                        <div class="flex justify-end mt-1">
+                                            <span id="conscientiousness-range" class="text-sm font-medium text-gray-700"></span>
+                                        </div>
+                                    </div>
+                                    <div id="conscientiousness-interpretation" class="text-gray-600">
+                                        <!-- 解读内容将通过JavaScript动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">个性化建议</h2>
+                            <div id="personalized-advice" class="bg-gray-50 p-6 rounded-lg shadow-inner text-gray-600">
+                                <!-- 个性化建议将通过JavaScript动态加载 -->
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                            <button id="restart-test-btn" class="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow transition-all-300">
+                                <i class="fa fa-refresh mr-2"></i>重新测评
+                            </button>
+                            <div class="flex space-x-4">
+                                <button id="save-result-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded-lg shadow transition-all-300">
+                                    <i class="fa fa-download mr-2"></i>保存结果
+                                </button>
+                                <button id="share-result-btn" class="bg-secondary hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg shadow transition-all-300">
+                                    <i class="fa fa-share-alt mr-2"></i>分享结果
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 简单页脚 -->
+    <footer class="bg-gray-800 text-white py-4 mt-12">
+        <div class="container mx-auto px-4 text-center text-gray-500">
+            <p>&copy; 2026 心理测评平台. 保留所有权利.</p>
+            <p class="mt-1 text-sm">本测评仅供参考，不构成专业心理诊断</p>
+        </div>
+    </footer>
+
+    <!-- 分享模态框 -->
+    <div id="share-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 animate-slide-in">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">分享您的结果</h3>
+                    <button id="close-share-modal" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="mb-6">
+                    <p class="text-gray-600 mb-4">
+                        您的性格分析报告已经生成，分享给朋友一起探索性格的奥秘吧！
+                    </p>
+                    <div class="bg-gray-100 p-3 rounded-lg mb-4">
+                        <div class="flex items-center">
+                            <input type="text" id="share-link" class="flex-1 bg-transparent border-none focus:outline-none text-gray-800" value="https://psychtest.com/result/abc123" readonly>
+                            <button id="copy-link" class="ml-2 bg-primary hover:bg-blue-700 text-white p-2 rounded transition-all-300">
+                                <i class="fa fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-4">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg flex flex-col items-center transition-all-300">
+                            <i class="fa fa-weixin text-xl mb-1"></i>
+                            <span class="text-xs">微信</span>
+                        </button>
+                        <button class="bg-blue-400 hover:bg-blue-500 text-white p-3 rounded-lg flex flex-col items-center transition-all-300">
+                            <i class="fa fa-weibo text-xl mb-1"></i>
+                            <span class="text-xs">微博</span>
+                        </button>
+                        <button class="bg-green-600 hover:bg-green-700 text-white p-3 rounded-lg flex flex-col items-center transition-all-300">
+                            <i class="fa fa-qq text-xl mb-1"></i>
+                            <span class="text-xs">QQ</span>
+                        </button>
+                        <button class="bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-lg flex flex-col items-center transition-all-300">
+                            <i class="fa fa-link text-xl mb-1"></i>
+                            <span class="text-xs">复制链接</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button id="cancel-share" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded-lg shadow transition-all-300">
+                        取消
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 问卷题目数据
+        const questions = [
+            // 神经质 (N)
+            { id: 1, text: "我常感到害怕。", dimension: "neuroticism", reverse: false },
+            { id: 2, text: "有时我觉得自己一无是处。", dimension: "neuroticism", reverse: false },
+            { id: 3, text: "别人一句漫不经心的话，我常会联系在自己身上。", dimension: "neuroticism", reverse: false },
+            { id: 4, text: "在面对压力时，我有种快要崩溃的感觉。", dimension: "neuroticism", reverse: false },
+            { id: 5, text: "我常担忧一些无关紧要的事情。", dimension: "neuroticism", reverse: false },
+            { id: 6, text: "我常常感到内心不踏实。", dimension: "neuroticism", reverse: false },
+            { id: 7, text: "我很少感到忧郁或沮丧。", dimension: "neuroticism", reverse: true },
+            { id: 8, text: "我常担心有什么不好的事情要发生。", dimension: "neuroticism", reverse: false },
+            
+            // 外向性 (E)
+            { id: 9, text: "在热闹的聚会上，我常常表现主动并尽情玩耍。", dimension: "extraversion", reverse: false },
+            { id: 10, text: "我喜欢成为关注的焦点。", dimension: "extraversion", reverse: false },
+            { id: 11, text: "我是个活泼开朗的人。", dimension: "extraversion", reverse: false },
+            { id: 12, text: "我喜欢与人交流，分享我的想法和感受。", dimension: "extraversion", reverse: false },
+            { id: 13, text: "我对人多的聚会感到乏味。", dimension: "extraversion", reverse: true },
+            { id: 14, text: "我喜欢冒险和刺激的活动。", dimension: "extraversion", reverse: false },
+            { id: 15, text: "在社交场合，我通常是沉默寡言的。", dimension: "extraversion", reverse: true },
+            { id: 16, text: "我喜欢结识新朋友。", dimension: "extraversion", reverse: false },
+            
+            // 开放性 (O)
+            { id: 17, text: "我头脑中经常充满生动的画面。", dimension: "openness", reverse: false },
+            { id: 18, text: "我是个勇于冒险，突破常规的人。", dimension: "openness", reverse: false },
+            { id: 19, text: "我喜欢尝试新事物和新方法。", dimension: "openness", reverse: false },
+            { id: 20, text: "我对艺术和美学有浓厚的兴趣。", dimension: "openness", reverse: false },
+            { id: 21, text: "我喜欢思考抽象的概念和理论。", dimension: "openness", reverse: false },
+            { id: 22, text: "我对不同文化和价值观持开放态度。", dimension: "openness", reverse: false },
+            { id: 23, text: "我喜欢按照既定的方式做事。", dimension: "openness", reverse: true },
+            { id: 24, text: "我对新观点和新想法持怀疑态度。", dimension: "openness", reverse: true },
+            
+            // 宜人性 (A)
+            { id: 25, text: "我觉得大部分人基本上是心怀善意的。", dimension: "agreeableness", reverse: false },
+            { id: 26, text: "我不太关心别人是否受到不公正的待遇。", dimension: "agreeableness", reverse: true },
+            { id: 27, text: "我时常觉得别人的痛苦与我无关。", dimension: "agreeableness", reverse: true },
+            { id: 28, text: "我愿意帮助那些有困难的人。", dimension: "agreeableness", reverse: false },
+            { id: 29, text: "我倾向于相信别人。", dimension: "agreeableness", reverse: false },
+            { id: 30, text: "我喜欢与他人合作而不是竞争。", dimension: "agreeableness", reverse: false },
+            { id: 31, text: "我对他人的感受很敏感。", dimension: "agreeableness", reverse: false },
+            { id: 32, text: "我认为人都是自私的，只为自己着想。", dimension: "agreeableness", reverse: true },
+            
+            // 尽责性 (C)
+            { id: 33, text: "一旦确定了目标，我会坚持努力地实现它。", dimension: "conscientiousness", reverse: false },
+            { id: 34, text: "我常常是仔细考虑之后才做出决定。", dimension: "conscientiousness", reverse: false },
+            { id: 35, text: "别人认为我是个慎重的人。", dimension: "conscientiousness", reverse: false },
+            { id: 36, text: "在工作上，我常只求能应付过去便可。", dimension: "conscientiousness", reverse: true },
+            { id: 37, text: "我做事有始有终，很少半途而废。", dimension: "conscientiousness", reverse: false },
+            { id: 38, text: "我喜欢把事情安排得井井有条。", dimension: "conscientiousness", reverse: false },
+            { id: 39, text: "我是个可靠且负责任的人。", dimension: "conscientiousness", reverse: false },
+            { id: 40, text: "我做事常常拖延，直到最后一刻才开始。", dimension: "conscientiousness", reverse: true }
+        ];
+
+        // 常模数据（用于标准分转换）
+        const normData = {
+            "neuroticism": { mean: 24, sd: 6 },
+            "extraversion": { mean: 28, sd: 5 },
+            "openness": { mean: 30, sd: 5 },
+            "agreeableness": { mean: 32, sd: 5 },
+            "conscientiousness": { mean: 30, sd: 6 }
+        };
+
+        // 维度名称映射
+        const dimensionNames = {
+            "neuroticism": "神经质",
+            "extraversion": "外向性",
+            "openness": "开放性",
+            "agreeableness": "宜人性",
+            "conscientiousness": "尽责性"
+        };
+
+        // 解读数据
+        const interpretations = {
+            "neuroticism": {
+                low: "您在神经质维度上得分较低，表明您情绪稳定，不易感到焦虑、抑郁或紧张。您通常能够保持冷静，即使在压力情况下也能较好地应对。您对自己有信心，不容易被他人的评价所影响。这种情绪稳定性使您在危机时刻能够保持清晰的思维和判断力。",
+                medium: "您在神经质维度上得分处于中等水平，表明您的情绪状态较为平衡。您有时会感到压力或焦虑，但通常能够自我调节。您对生活中的挑战有一定的适应能力，既能感受到适当的压力以保持动力，又不会被压力所压垮。",
+                high: "您在神经质维度上得分较高，表明您可能更容易体验到负面情绪，如焦虑、抑郁或易怒。在压力情况下，您可能需要更多时间来调整自己的情绪。您对他人的评价可能比较敏感，容易将他人的言论与自己联系起来。这种敏感性使您对环境变化更加警觉，但也可能导致过度担忧。"
+            },
+            "extraversion": {
+                low: "您在外向性维度上得分较低，表明您更倾向于内向的性格特点。您可能更喜欢安静、独处的时间，享受自己的空间和思考。在社交场合，您可能更倾向于倾听而非表达， prefer meaningful one-on-one conversations over large group interactions. 您的能量主要来自内部思考和反思，而非外部刺激。",
+                medium: "您在外向性维度上得分处于中等水平，表明您在社交能量方面比较平衡。您既能享受社交活动带来的乐趣，也能欣赏独处的时光。在不同的情境中，您可能表现出不同程度的外向或内向倾向，能够根据场合调整自己的行为。这种灵活性使您能够适应各种社交环境。",
+                high: "您在外向性维度上得分较高，表明您具有典型的外向性格特点。您充满活力，喜欢与人交往，享受成为关注的焦点。您的能量通常来自与他人的互动和外部刺激，在社交场合中感到自在和兴奋。您可能是团队中的活跃分子，善于发起对话和活动。"
+            },
+            "openness": {
+                low: "您在开放性维度上得分较低，表明您更倾向于传统、实际和常规的思维方式。您喜欢熟悉、明确的事物，对新观念和变化可能持谨慎态度。您的思考方式较为直接和实用，注重事实和经验。这种稳定性使您在处理具体任务时非常可靠。",
+                medium: "您在开放性维度上得分处于中等水平，表明您在传统与创新之间保持平衡。您既能欣赏传统的价值和方法，也能接受新的想法和体验。您的思维方式既有实用性，又有一定的创造性，能够根据不同的情境灵活调整。这种平衡使您既能适应稳定的环境，也能应对变化。",
+                high: "您在开放性维度上得分较高，表明您具有丰富的想象力和创造力，对新观念、新体验持开放态度。您喜欢探索未知领域，思考抽象概念，欣赏艺术和美学。您的思维方式灵活多变，善于发现事物之间的联系和模式。这种开放性使您在创造性工作和解决复杂问题时表现出色。"
+            },
+            "agreeableness": {
+                low: "您在宜人性维度上得分较低，表明您可能更加直接、竞争性强，更关注自己的需求和利益。在人际关系中，您可能更加坦率和直接，不回避冲突。您的决策可能更多基于客观分析而非情感因素。这种直接性使您在谈判和竞争性环境中表现出色。",
+                medium: "您在宜人性维度上得分处于中等水平，表明您在合作与竞争之间能够灵活平衡。您既能考虑他人的感受和需求，也能坚持自己的立场和观点。在人际关系中，您能够根据情境调整自己的行为方式，既不过分妥协，也不过于自我中心。这种平衡使您在各种社交和工作环境中都能适应良好。",
+                high: "您在宜人性维度上得分较高，表明您具有友善、合作和富有同情心的特点。您关心他人的感受和需求，愿意帮助他人，倾向于相信他人的善意。在人际关系中，您注重和谐与合作，避免冲突。您的决策通常会考虑到他人的利益，这种利他主义使您在团队合作和帮助他人的角色中表现出色。"
+            },
+            "conscientiousness": {
+                low: "您在尽责性维度上得分较低，表明您可能更加随性、灵活和自发。您可能不太喜欢严格的计划和规则，更倾向于根据当时的情况灵活调整。您可能更注重当下的体验，而非长期目标。这种灵活性使您在变化的环境中能够快速适应，享受即兴发挥的乐趣。",
+                medium: "您在尽责性维度上得分处于中等水平，表明您在计划与灵活之间能够保持平衡。您既能制定计划并努力实现，也能接受变化和调整。您对自己有一定的要求，但也允许自己有放松和随性的空间。这种平衡使您既能完成必要的任务，也能享受生活的乐趣。",
+                high: "您在尽责性维度上得分较高，表明您具有高度的自律、责任感和组织能力。您善于制定计划并坚持执行，注重细节和准确性。您对自己有较高的标准，追求卓越和成就。在工作和生活中，您通常被视为可靠和值得信赖的人。这种严谨性使您在需要长期投入和精确执行的任务中表现出色。"
+            }
+        };
+
+        // 个性化建议
+        const personalizedAdvice = {
+            "neuroticism": {
+                low: "虽然您的情绪稳定是一大优势，但也要注意不要忽视自己的真实感受。适当的情绪表达有助于人际关系的建立和心理健康。建议您：<br>1. 定期反思自己的情绪状态，不要压抑真实感受<br>2. 尝试一些创造性活动，如艺术或写作，帮助表达内心世界<br>3. 在压力大时，学习一些放松技巧，如深呼吸或冥想",
+                medium: "您的情绪调节能力处于良好水平，建议您：<br>1. 继续培养自我觉察能力，及时识别情绪变化<br>2. 学习更多情绪管理技巧，如认知重构和情绪表达<br>3. 建立健康的生活习惯，如规律作息和适当运动，维持情绪稳定",
+                high: "您对情绪变化较为敏感，建议您：<br>1. 学习情绪调节技巧，如深呼吸、渐进式肌肉放松等<br>2. 培养理性思维，避免过度担忧和负面思维模式<br>3. 建立支持系统，与亲友分享感受，寻求适当支持<br>4. 保持健康的生活方式，包括充足睡眠、均衡饮食和规律运动"
+            },
+            "extraversion": {
+                low: "您的内向特质使您在专注和思考方面具有优势，建议您：<br>1. 充分利用您的专注力和深度思考能力<br>2. 在需要社交的场合，可以提前准备话题，减轻压力<br>3. 找到与您能量水平相匹配的工作和社交方式<br>4. 不必强迫自己变得外向，学会欣赏自己的内向特质",
+                medium: "您的社交能量处于平衡状态，建议您：<br>1. 根据自己的能量水平安排社交活动，避免过度消耗<br>2. 培养良好的倾听和表达能力，在社交中更加游刃有余<br>3. 找到适合自己的社交方式，既满足社交需求，又不感到疲惫",
+                high: "您的外向特质使您在社交和领导方面具有优势，建议您：<br>1. 充分利用您的社交能量，但也要注意给自己留出休息时间<br>2. 培养倾听能力，平衡表达和接收<br>3. 学会在需要专注和深度思考的任务中控制自己的能量<br>4. 寻找能够发挥您社交优势的工作和活动"
+            },
+            "openness": {
+                low: "您的实用思维使您在处理具体任务时非常可靠，建议您：<br>1. 充分发挥您的实际能力和专注力<br>2. 在做决策时，可以适当考虑新的角度和可能性<br>3. 尝试一些新的体验，如学习新技能或接触不同文化<br>4. 与具有创造性思维的人合作，互补优势",
+                medium: "您在传统与创新之间保持平衡，建议您：<br>1. 继续培养批判性思维，既不盲目接受新观念，也不固执己见<br>2. 根据不同情境灵活运用传统和创新的思维方式<br>3. 保持好奇心，定期学习新事物，拓展视野",
+                high: "您的创造力和开放思维是宝贵的资源，建议您：<br>1. 寻找能够发挥您创造力的工作和活动<br>2. 学会将创意转化为实际行动，实现想法的价值<br>3. 在做决策时，平衡创新思维与实际考量<br>4. 与具有不同思维方式的人合作，获得更全面的视角"
+            },
+            "agreeableness": {
+                low: "您的直接和竞争性特质在某些情境中很有价值，建议您：<br>1. 在需要直接和果断的场合发挥您的优势<br>2. 学习一些沟通技巧，在表达不同意见时更加委婉<br>3. 尝试理解他人的观点和感受，培养同理心<br>4. 在坚持自己立场的同时，也要考虑团队和谐",
+                medium: "您在合作与竞争之间能够灵活平衡，建议您：<br>1. 根据不同情境调整自己的行为方式<br>2. 继续培养有效的沟通技巧，既表达自己的观点，也倾听他人意见<br>3. 在团队中找到适合自己的角色，既贡献自己的力量，也支持他人",
+                high: "您的友善和合作精神是宝贵的品质，建议您：<br>1. 在团队合作和帮助他人的角色中发挥您的优势<br>2. 学会设定健康的边界，避免过度妥协<br>3. 在必要时，培养表达不同意见的勇气<br>4. 认识到适度的竞争和冲突在某些情境中是有益的"
+            },
+            "conscientiousness": {
+                low: "您的灵活性和自发性使您在变化的环境中表现出色，建议您：<br>1. 在需要创新和适应变化的场合发挥您的优势<br>2. 学习一些时间管理和组织技巧，提高效率<br>3. 为重要的长期目标制定简单的计划，并逐步执行<br>4. 找到能够欣赏您灵活性的工作和生活环境",
+                medium: "您在计划与灵活之间保持平衡，建议您：<br>1. 根据任务的重要性和紧急性调整您的计划程度<br>2. 继续培养时间管理和组织能力，提高效率<br>3. 为自己设定既有挑战性又可实现的目标<br>4. 在坚持计划的同时，也保持对变化的开放态度",
+                high: "您的自律和责任感是很大的优势，建议您：<br>1. 在需要长期投入和精确执行的任务中发挥您的优势<br>2. 学会适当放松，避免过度工作和压力<br>3. 对自己和他人保持合理的期望，接受适当的不完美<br>4. 培养灵活性，在计划需要调整时能够适应变化"
+            }
+        };
+
+        // 当前状态
+        let currentQuestionIndex = 0;
+        let answers = {};
+        let radarChart = null;
+
+        // DOM 元素
+        const sections = {
+            home: document.getElementById('home'),
+            about: document.getElementById('about'),
+            test: document.getElementById('test'),
+            result: document.getElementById('result')
+        };
+
+        const navLinks = {
+            home: document.getElementById('nav-home'),
+            about: document.getElementById('nav-about'),
+            test: document.getElementById('nav-test'),
+            result: document.getElementById('nav-result')
+        };
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+
+        const startTestBtn = document.getElementById('start-test-btn');
+        const aboutToTestBtn = document.getElementById('about-to-test-btn');
+        const beginTestBtn = document.getElementById('begin-test-btn');
+        const questionContainer = document.getElementById('question-container');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const testControls = document.getElementById('test-controls');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitContainer = document.getElementById('submit-container');
+        const submitBtn = document.getElementById('submit-btn');
+        const testInstructions = document.getElementById('test-instructions');
+        const startTestContainer = document.getElementById('start-test-container');
+
+        const restartTestBtn = document.getElementById('restart-test-btn');
+        const saveResultBtn = document.getElementById('save-result-btn');
+        const shareResultBtn = document.getElementById('share-result-btn');
+        const shareModal = document.getElementById('share-modal');
+        const closeShareModal = document.getElementById('close-share-modal');
+        const cancelShare = document.getElementById('cancel-share');
+        const copyLink = document.getElementById('copy-link');
+
+        const footerLinks = document.querySelectorAll('.footer-link');
+
+        // 导航功能
+        function showSection(sectionId) {
+            // 隐藏所有部分
+            Object.values(sections).forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // 显示选定部分
+            sections[sectionId].classList.remove('hidden');
+
+            // 更新导航链接状态
+            Object.entries(navLinks).forEach(([id, link]) => {
+                if (id === sectionId) {
+                    link.classList.add('text-primary');
+                    link.classList.remove('text-gray-700');
+                } else {
+                    link.classList.remove('text-primary');
+                    link.classList.add('text-gray-700');
+                }
+            });
+
+            // 关闭移动菜单
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 导航链接点击事件
+        Object.entries(navLinks).forEach(([id, link]) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection(id);
+            });
+        });
+
+        // 移动菜单按钮点击事件
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 移动导航项目点击事件
+        mobileNavItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = item.getAttribute('data-target');
+                showSection(target);
+            });
+        });
+
+        // 页脚链接点击事件
+        footerLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.getAttribute('data-target');
+                showSection(target);
+            });
+        });
+
+        // 开始测评按钮点击事件
+        startTestBtn.addEventListener('click', () => {
+            showSection('test');
+        });
+
+        aboutToTestBtn.addEventListener('click', () => {
+            showSection('test');
+        });
+
+        // 开始答题按钮点击事件
+        beginTestBtn.addEventListener('click', () => {
+            testInstructions.classList.add('hidden');
+            startTestContainer.classList.add('hidden');
+            questionContainer.classList.remove('hidden');
+            testControls.classList.remove('hidden');
+            
+            // 加载第一个问题
+            loadQuestion(0);
+        });
+
+        // 加载问题
+        function loadQuestion(index) {
+            const question = questions[index];
+            questionContainer.innerHTML = `
+                <div class="animate-fade-in">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">问题 ${question.id}/40</h3>
+                    <p class="text-lg text-gray-700 mb-6">${question.text}</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-all-300 ${answers[question.id] === 1 ? 'border-primary bg-blue-50' : 'border-gray-200'}">
+                            <input type="radio" name="q${question.id}" value="1" class="form-radio h-5 w-5 text-primary" ${answers[question.id] === 1 ? 'checked' : ''}>
+                            <span class="ml-3 text-gray-700">1. 完全不符合</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-all-300 ${answers[question.id] === 2 ? 'border-primary bg-blue-50' : 'border-gray-200'}">
+                            <input type="radio" name="q${question.id}" value="2" class="form-radio h-5 w-5 text-primary" ${answers[question.id] === 2 ? 'checked' : ''}>
+                            <span class="ml-3 text-gray-700">2. 大部分不符合</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-all-300 ${answers[question.id] === 3 ? 'border-primary bg-blue-50' : 'border-gray-200'}">
+                            <input type="radio" name="q${question.id}" value="3" class="form-radio h-5 w-5 text-primary" ${answers[question.id] === 3 ? 'checked' : ''}>
+                            <span class="ml-3 text-gray-700">3. 有点不符合</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-all-300 ${answers[question.id] === 4 ? 'border-primary bg-blue-50' : 'border-gray-200'}">
+                            <input type="radio" name="q${question.id}" value="4" class="form-radio h-5 w-5 text-primary" ${answers[question.id] === 4 ? 'checked' : ''}>
+                            <span class="ml-3 text-gray-700">4. 有点符合</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-all-300 ${answers[question.id] === 5 ? 'border-primary bg-blue-50' : 'border-gray-200'}">
+                            <input type="radio" name="q${question.id}" value="5" class="form-radio h-5 w-5 text-primary" ${answers[question.id] === 5 ? 'checked' : ''}>
+                            <span class="ml-3 text-gray-700">5. 大部分符合</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50 transition-all-300 ${answers[question.id] === 6 ? 'border-primary bg-blue-50' : 'border-gray-200'}">
+                            <input type="radio" name="q${question.id}" value="6" class="form-radio h-5 w-5 text-primary" ${answers[question.id] === 6 ? 'checked' : ''}>
+                            <span class="ml-3 text-gray-700">6. 完全符合</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+
+            // 添加单选按钮事件监听器
+            const radioButtons = document.querySelectorAll(`input[name="q${question.id}"]`);
+            radioButtons.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    answers[question.id] = parseInt(radio.value);
+                    // 保存答案到本地存储
+                    localStorage.setItem('personalityTestAnswers', JSON.stringify(answers));
+                });
+            });
+
+            // 更新进度条
+            const progress = ((index + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${index + 1}/${questions.length}`;
+
+            // 更新按钮状态
+            prevBtn.disabled = index === 0;
+            prevBtn.classList.toggle('opacity-50', index === 0);
+            
+            if (index === questions.length - 1) {
+                nextBtn.textContent = '完成';
+                nextBtn.innerHTML = '完成<i class="fa fa-check ml-2"></i>';
+            } else {
+                nextBtn.textContent = '下一题';
+                nextBtn.innerHTML = '下一题<i class="fa fa-arrow-right ml-2"></i>';
+            }
+        }
+
+        // 上一题按钮点击事件
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        });
+
+        // 下一题按钮点击事件
+        nextBtn.addEventListener('click', () => {
+            // 检查当前问题是否已回答
+            if (answers[questions[currentQuestionIndex].id] === undefined) {
+                alert('请回答当前问题');
+                return;
+            }
+
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            } else {
+                // 所有问题已回答，计算结果
+                calculateResults();
+                showSection('result');
+            }
+        });
+
+        // 计算结果
+        function calculateResults() {
+            // 计算各维度原始分
+            const rawScores = {
+                neuroticism: 0,
+                extraversion: 0,
+                openness: 0,
+                agreeableness: 0,
+                conscientiousness: 0
+            };
+
+            // 统计各维度得分
+            questions.forEach(question => {
+                const answer = answers[question.id];
+                if (answer !== undefined) {
+                    // 反向计分题目需要转换
+                    const score = question.reverse ? 7 - answer : answer;
+                    rawScores[question.dimension] += score;
+                }
+            });
+
+            // 将原始分转换为标准十分制
+            const standardScores = {};
+            Object.keys(rawScores).forEach(dimension => {
+                const { mean, sd } = normData[dimension];
+                const zScore = (rawScores[dimension] - mean) / sd;
+                // 将Z分数转换为标准十分制（1-10分）
+                standardScores[dimension] = Math.round(5.5 + zScore * 1.5);
+                // 确保分数在1-10范围内
+                standardScores[dimension] = Math.max(1, Math.min(10, standardScores[dimension]));
+            });
+
+            // 保存结果到本地存储
+            localStorage.setItem('personalityTestResults', JSON.stringify({
+                rawScores,
+                standardScores,
+                date: new Date().toISOString()
+            }));
+
+            // 显示结果
+            displayResults(standardScores);
+        }
+
+        // 显示结果
+        function displayResults(scores) {
+            // 更新分数显示
+            document.getElementById('neuroticism-score').textContent = scores.neuroticism;
+            document.getElementById('extraversion-score').textContent = scores.extraversion;
+            document.getElementById('openness-score').textContent = scores.openness;
+            document.getElementById('agreeableness-score').textContent = scores.agreeableness;
+            document.getElementById('conscientiousness-score').textContent = scores.conscientiousness;
+
+            // 更新柱状图
+            updateBarCharts(scores);
+
+            // 更新解读
+            updateInterpretations(scores);
+
+            // 更新个性化建议
+            updatePersonalizedAdvice(scores);
+
+            // 创建雷达图
+            createRadarChart(scores);
+        }
+
+        // 更新柱状图
+        function updateBarCharts(scores) {
+            Object.keys(scores).forEach(dimension => {
+                const bar = document.getElementById(`${dimension}-bar`);
+                const range = document.getElementById(`${dimension}-range`);
+                
+                // 设置柱状图宽度
+                bar.style.width = `${(scores[dimension] / 10) * 100}%`;
+                
+                // 设置范围标签
+                let rangeText = '';
+                if (scores[dimension] <= 4) {
+                    rangeText = '低分范围 (1-4)';
+                } else if (scores[dimension] >= 7) {
+                    rangeText = '高分范围 (7-10)';
+                } else {
+                    rangeText = '中等范围 (4-7)';
+                }
+                range.textContent = rangeText;
+            });
+        }
+
+        // 更新解读
+        function updateInterpretations(scores) {
+            Object.keys(scores).forEach(dimension => {
+                const interpretationElement = document.getElementById(`${dimension}-interpretation`);
+                let range = '';
+                
+                if (scores[dimension] <= 4) {
+                    range = 'low';
+                } else if (scores[dimension] >= 7) {
+                    range = 'high';
+                } else {
+                    range = 'medium';
+                }
+                
+                interpretationElement.innerHTML = interpretations[dimension][range];
+            });
+        }
+
+        // 更新个性化建议
+        function updatePersonalizedAdvice(scores) {
+            const adviceElement = document.getElementById('personalized-advice');
+            let adviceHTML = '<h3 class="text-xl font-semibold text-gray-800 mb-4">根据您的性格特点，我们为您提供以下建议：</h3>';
+            
+            // 找出得分最高和最低的维度
+            let highestDimension = '';
+            let lowestDimension = '';
+            let highestScore = 0;
+            let lowestScore = 11;
+            
+            Object.keys(scores).forEach(dimension => {
+                if (scores[dimension] > highestScore) {
+                    highestScore = scores[dimension];
+                    highestDimension = dimension;
+                }
+                if (scores[dimension] < lowestScore) {
+                    lowestScore = scores[dimension];
+                    lowestDimension = dimension;
+                }
+            });
+            
+            // 添加最高得分维度的建议
+            adviceHTML += `
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">您的突出优势：${dimensionNames[highestDimension]}</h4>
+                    <p class="text-gray-600">${personalizedAdvice[highestDimension][highestScore >= 7 ? 'high' : (highestScore <= 4 ? 'low' : 'medium')]}</p>
+                </div>
+            `;
+            
+            // 添加最低得分维度的建议
+            adviceHTML += `
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">可能的发展领域：${dimensionNames[lowestDimension]}</h4>
+                    <p class="text-gray-600">${personalizedAdvice[lowestDimension][lowestScore >= 7 ? 'high' : (lowestScore <= 4 ? 'low' : 'medium')]}</p>
+                </div>
+            `;
+            
+            // 添加综合建议
+            adviceHTML += `
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">综合发展建议</h4>
+                    <p class="text-gray-600 mb-4">
+                        每个人的性格都是独特的组合，没有绝对的好坏之分。了解自己的性格特点，可以帮助您：
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                        <li>选择适合自己性格特点的职业和工作环境</li>
+                        <li>在人际关系中更好地理解自己和他人</li>
+                        <li>发挥自己的优势，同时注意平衡发展</li>
+                        <li>在压力和挑战面前，采用适合自己的应对策略</li>
+                    </ul>
+                </div>
+            `;
+            
+            adviceElement.innerHTML = adviceHTML;
+        }
+
+        // 创建雷达图
+        function createRadarChart(scores) {
+            const ctx = document.getElementById('radar-chart').getContext('2d');
+            
+            // 如果已存在图表，先销毁
+            if (radarChart) {
+                radarChart.destroy();
+            }
+            
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['神经质', '外向性', '开放性', '宜人性', '尽责性'],
+                    datasets: [{
+                        label: '您的得分',
+                        data: [
+                            scores.neuroticism,
+                            scores.extraversion,
+                            scores.openness,
+                            scores.agreeableness,
+                            scores.conscientiousness
+                        ],
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(59, 130, 246, 1)'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            ticks: {
+                                stepSize: 2
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.raw;
+                                    let interpretation = '';
+                                    
+                                    if (value <= 4) {
+                                        interpretation = '（低分）';
+                                    } else if (value >= 7) {
+                                        interpretation = '（高分）';
+                                    } else {
+                                        interpretation = '（中等）';
+                                    }
+                                    
+                                    return `得分: ${value} ${interpretation}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 重新测评按钮点击事件
+        restartTestBtn.addEventListener('click', () => {
+            // 重置状态
+            currentQuestionIndex = 0;
+            answers = {};
+            localStorage.removeItem('personalityTestAnswers');
+            localStorage.removeItem('personalityTestResults');
+            
+            // 重置UI
+            progressBar.style.width = '0%';
+            progressText.textContent = '0/40';
+            
+            // 显示测评页面
+            showSection('test');
+            
+            // 显示测评说明
+            testInstructions.classList.remove('hidden');
+            startTestContainer.classList.remove('hidden');
+            questionContainer.classList.add('hidden');
+            testControls.classList.add('hidden');
+            submitContainer.classList.add('hidden');
+        });
+
+        // 保存结果按钮点击事件
+        saveResultBtn.addEventListener('click', () => {
+            // 创建一个包含结果的HTML
+            const results = JSON.parse(localStorage.getItem('personalityTestResults'));
+            if (!results) return;
+            
+            const scores = results.standardScores;
+            const date = new Date(results.date).toLocaleDateString();
+            
+            let resultHTML = `
+                <!DOCTYPE html>
+                <html lang="zh-CN">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>大五人格测评结果</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+                        h1 { color: #3b82f6; text-align: center; }
+                        h2 { color: #1f2937; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; }
+                        .score-card { background: #f3f4f6; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+                        .score { font-size: 24px; font-weight: bold; color: #3b82f6; }
+                        .date { color: #6b7280; text-align: right; font-style: italic; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+                        th { background-color: #f9fafb; }
+                    </style>
+                </head>
+                <body>
+                    <h1>中国大五人格问卷简式版(CBF-PI-B)测评结果</h1>
+                    <p class="date">测评日期: ${date}</p>
+                    
+                    <h2>总体概览</h2>
+                    <table>
+                        <tr>
+                            <th>维度</th>
+                            <th>标准分 (1-10)</th>
+                            <th>解释</th>
+                        </tr>
+                        <tr>
+                            <td>神经质</td>
+                            <td class="score">${scores.neuroticism}</td>
+                            <td>${scores.neuroticism <= 4 ? '情绪稳定' : (scores.neuroticism >= 7 ? '情绪敏感' : '中等')}</td>
+                        </tr>
+                        <tr>
+                            <td>外向性</td>
+                            <td class="score">${scores.extraversion}</td>
+                            <td>${scores.extraversion <= 4 ? '内向' : (scores.extraversion >= 7 ? '外向' : '中等')}</td>
+                        </tr>
+                        <tr>
+                            <td>开放性</td>
+                            <td class="score">${scores.openness}</td>
+                            <td>${scores.openness <= 4 ? '传统' : (scores.openness >= 7 ? '创新' : '中等')}</td>
+                        </tr>
+                        <tr>
+                            <td>宜人性</td>
+                            <td class="score">${scores.agreeableness}</td>
+                            <td>${scores.agreeableness <= 4 ? '竞争性' : (scores.agreeableness >= 7 ? '合作性' : '中等')}</td>
+                        </tr>
+                        <tr>
+                            <td>尽责性</td>
+                            <td class="score">${scores.conscientiousness}</td>
+                            <td>${scores.conscientiousness <= 4 ? '随性' : (scores.conscientiousness >= 7 ? '有条理' : '中等')}</td>
+                        </tr>
+                    </table>
+                    
+                    <h2>详细解释</h2>
+                    
+                    <div class="score-card">
+                        <h3>神经质 (${scores.neuroticism})</h3>
+                        <p>${interpretations.neuroticism[scores.neuroticism <= 4 ? 'low' : (scores.neuroticism >= 7 ? 'high' : 'medium')]}</p>
+                    </div>
+                    
+                    <div class="score-card">
+                        <h3>外向性 (${scores.extraversion})</h3>
+                        <p>${interpretations.extraversion[scores.extraversion <= 4 ? 'low' : (scores.extraversion >= 7 ? 'high' : 'medium')]}</p>
+                    </div>
+                    
+                    <div class="score-card">
+                        <h3>开放性 (${scores.openness})</h3>
+                        <p>${interpretations.openness[scores.openness <= 4 ? 'low' : (scores.openness >= 7 ? 'high' : 'medium')]}</p>
+                    </div>
+                    
+                    <div class="score-card">
+                        <h3>宜人性 (${scores.agreeableness})</h3>
+                        <p>${interpretations.agreeableness[scores.agreeableness <= 4 ? 'low' : (scores.agreeableness >= 7 ? 'high' : 'medium')]}</p>
+                    </div>
+                    
+                    <div class="score-card">
+                        <h3>尽责性 (${scores.conscientiousness})</h3>
+                        <p>${interpretations.conscientiousness[scores.conscientiousness <= 4 ? 'low' : (scores.conscientiousness >= 7 ? 'high' : 'medium')]}</p>
+                    </div>
+                    
+                    <p class="date">本报告由心理测评平台生成</p>
+                </body>
+                </html>
+            `;
+            
+            // 创建Blob对象
+            const blob = new Blob([resultHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            
+            // 创建下载链接
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `大五人格测评结果_${date}.html`;
+            document.body.appendChild(a);
+            a.click();
+            
+            // 清理
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 0);
+        });
+
+        // 分享结果按钮点击事件
+        shareResultBtn.addEventListener('click', () => {
+            shareModal.classList.remove('hidden');
+        });
+
+        // 关闭分享模态框
+        closeShareModal.addEventListener('click', () => {
+            shareModal.classList.add('hidden');
+        });
+
+        cancelShare.addEventListener('click', () => {
+            shareModal.classList.add('hidden');
+        });
+
+        // 复制链接按钮点击事件
+        copyLink.addEventListener('click', () => {
+            const shareLink = document.getElementById('share-link');
+            shareLink.select();
+            document.execCommand('copy');
+            
+            // 显示复制成功提示
+            copyLink.innerHTML = '<i class="fa fa-check"></i>';
+            setTimeout(() => {
+                copyLink.innerHTML = '<i class="fa fa-copy"></i>';
+            }, 2000);
+        });
+
+        // 从本地存储加载答案
+        function loadAnswers() {
+            const savedAnswers = localStorage.getItem('personalityTestAnswers');
+            if (savedAnswers) {
+                answers = JSON.parse(savedAnswers);
+            }
+        }
+
+        // 从本地存储加载结果
+        function loadResults() {
+            const savedResults = localStorage.getItem('personalityTestResults');
+            if (savedResults) {
+                const results = JSON.parse(savedResults);
+                displayResults(results.standardScores);
+            }
+        }
+
+        // 初始化
+        function init() {
+            // 显示首页
+            showSection('home');
+            
+            // 加载保存的答案和结果
+            loadAnswers();
+            loadResults();
+            
+            // 检查URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const section = urlParams.get('section');
+            if (section && sections[section]) {
+                showSection(section);
+            }
+        }
+
+        // 启动应用
+        init();
+    </script>
+</body>
+</html>
